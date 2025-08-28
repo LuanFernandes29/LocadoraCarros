@@ -1,0 +1,32 @@
+﻿@model LocadoraCarros.Models.Veiculo
+
+@{
+    ViewData["Title"] = "Detalhes do Veículo";
+}
+
+<h1 class="mb-4">Detalhes do Veículo</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Marca</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Marca)</dd>
+
+    <dt class="col-sm-3">Modelo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
+
+    <dt class="col-sm-3">Ano</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Ano)</dd>
+
+    <dt class="col-sm-3">Placa</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Placa)</dd>
+
+    <dt class="col-sm-3">Valor da Diária</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ValorDiaria)</dd>
+
+    <dt class="col-sm-3">Disponível</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Disponivel)</dd>
+</dl>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model?.VeiculoId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Voltar para a Lista</a>
+</div>

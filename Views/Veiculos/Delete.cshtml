@@ -1,0 +1,35 @@
+﻿@model LocadoraCarros.Models.Veiculo
+
+@{
+    ViewData["Title"] = "Excluir Veículo";
+}
+
+<h1 class="mb-3 text-danger">Excluir Veículo</h1>
+
+<h4>Tem certeza de que deseja excluir este veículo?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Marca</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Marca)</dd>
+
+    <dt class="col-sm-3">Modelo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
+
+    <dt class="col-sm-3">Ano</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Ano)</dd>
+
+    <dt class="col-sm-3">Placa</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Placa)</dd>
+
+    <dt class="col-sm-3">Valor da Diária</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ValorDiaria)</dd>
+
+    <dt class="col-sm-3">Disponível</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Disponivel)</dd>
+</dl>
+
+<form asp-action="Delete" class="mt-4">
+    <input type="hidden" asp-for="VeiculoId" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Voltar para a Lista</a>
+</form>

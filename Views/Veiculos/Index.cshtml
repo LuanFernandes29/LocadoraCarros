@@ -1,0 +1,45 @@
+﻿@model IEnumerable<LocadoraCarros.Models.Veiculo>
+
+@{
+    ViewData["Title"] = "Lista de Veículos";
+}
+
+<h1 class="mb-4">Lista de Veículos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Cadastrar Novo Veículo</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Marca)</th>
+            <th>@Html.DisplayNameFor(model => model.Modelo)</th>
+            <th>@Html.DisplayNameFor(model => model.Ano)</th>
+            <th>@Html.DisplayNameFor(model => model.Placa)</th>
+            <th>@Html.DisplayNameFor(model => model.ValorDiaria)</th>
+            <th>@Html.DisplayNameFor(model => model.Disponivel)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Marca)</td>
+                <td>@Html.DisplayFor(modelItem => item.Modelo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Ano)</td>
+                <td>@Html.DisplayFor(modelItem => item.Placa)</td>
+                <td>R$ @item.ValorDiaria.ToString("F2")</td>
+                <td>
+                    @(item.Disponivel ? "Sim" : "Não")
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.VeiculoId" class="btn btn-sm btn-primary me-1">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.VeiculoId" class="btn btn-sm btn-info text-white me-1">Detalhes</a>
+                    <a asp-action="Delete" asp-route-id="@item.VeiculoId" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
